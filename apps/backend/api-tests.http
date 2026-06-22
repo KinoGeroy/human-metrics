@@ -1,0 +1,11 @@
+### Получить всех пользователей
+GET http://localhost:3000
+
+
+#### Создать новую запись
+#POST http://localhost:3000/predict
+#Content-Type: application/json
+
+#{
+#  "data": [1.2, 0.5, 3.4]
+#}

@@ -1,0 +1,79 @@
+windowing:
+  window_size: 64
+  step: 32
+  min_points: 16
+
+spectral:
+  max_resampled_points: 4096
+  bands_hz:
+    low_motion: [0.5, 3.0]
+    mid_motion: [3.0, 8.0]
+    tremor: [8.0, 12.0]
+    high: [12.0, null]
+  dc_tolerance: 1.0e-9
+
+features:
+  - {id: mean_v, group: kinematic, level: window, unit: normalized_screen_per_second, formula: mean(speed)}
+  - {id: std_v, group: kinematic, level: window, unit: normalized_screen_per_second, formula: std(speed)}
+  - {id: max_v, group: kinematic, level: window, unit: normalized_screen_per_second, formula: max(speed)}
+  - {id: iqr_v, group: kinematic, level: window, unit: normalized_screen_per_second, formula: p75(speed)-p25(speed)}
+  - {id: p10_v, group: kinematic, level: window, unit: normalized_screen_per_second, formula: percentile(speed,10)}
+  - {id: p50_v, group: kinematic, level: window, unit: normalized_screen_per_second, formula: percentile(speed,50)}
+  - {id: p90_v, group: kinematic, level: window, unit: normalized_screen_per_second, formula: percentile(speed,90)}
+  - {id: cv_v, group: kinematic, level: window, unit: ratio, formula: std(speed)/mean(speed)}
+  - {id: zero_v_ratio, group: kinematic, level: window, unit: ratio, formula: share(speed < 1e-6)}
+  - {id: mean_a, group: kinematic, level: window, unit: normalized_screen_per_second2, formula: mean(abs(acceleration))}
+  - {id: std_a, group: kinematic, level: window, unit: normalized_screen_per_second2, formula: std(acceleration)}
+  - {id: max_a, group: kinematic, level: window, unit: normalized_screen_per_second2, formula: max(abs(acceleration))}
+  - {id: mean_jerk, group: kinematic, level: window, unit: normalized_screen_per_second3, formula: mean(abs(jerk))}
+  - {id: max_jerk, group: kinematic, level: window, unit: normalized_screen_per_second3, formula: max(abs(jerk))}
+  - {id: mean_angle_change, group: geometry, level: window, unit: radian, formula: mean(abs(delta_angle))}
+  - {id: max_angle_change, group: geometry, level: window, unit: radian, formula: max(abs(delta_angle))}
+  - {id: mean_curvature, group: geometry, level: window, unit: inverse_normalized_screen, formula: mean(curvature)}
+  - {id: std_curvature, group: geometry, level: window, unit: inverse_normalized_screen, formula: std(curvature)}
+  - {id: max_curvature, group: geometry, level: window, unit: inverse_normalized_screen, formula: max(curvature)}
+  - {id: tortuosity, group: geometry, level: window, unit: ratio, formula: path_length/straight_distance}
+  - {id: mean_dt, group: timing, level: window, unit: second, formula: mean(dt_seconds)}
+  - {id: std_dt, group: timing, level: window, unit: second, formula: std(dt_seconds)}
+  - {id: max_dt, group: timing, level: window, unit: second, formula: max(dt_seconds)}
+  - {id: cv_dt, group: timing, level: window, unit: ratio, formula: std(dt_seconds)/mean(dt_seconds)}
+  - {id: regular_ratio, group: timing, level: window, unit: ratio, formula: share(abs(dt-median(dt)) < 0.002)}
+  - {id: dt_p10, group: timing, level: window, unit: second, formula: percentile(dt_seconds,10)}
+  - {id: unique_dt_ratio, group: timing, level: window, unit: ratio, formula: unique(round(dt_ms))/n}
+  - {id: dt_entropy, group: timing, level: window, unit: nats, formula: entropy(histogram(dt_seconds))}
+  - {id: mean_p, group: input, level: window, unit: pressure_ratio, formula: mean(pointer_pressure)}
+  - {id: std_p, group: input, level: window, unit: pressure_ratio, formula: std(pointer_pressure)}
+  - {id: is_touch, group: input, level: window, unit: binary, formula: any(pointer_type == touch)}
+  - {id: click_ratio, group: input, level: window, unit: ratio, formula: share(event_type == click)}
+  - {id: down_up_ratio, group: input, level: window, unit: ratio, formula: share(event_type in down/up)}
+  - {id: v_power_0_5_3hz, group: spectral, level: window, unit: power, formula: band_power(speed,0.5,3)}
+  - {id: v_power_3_8hz, group: spectral, level: window, unit: power, formula: band_power(speed,3,8)}
+  - {id: v_power_8_12hz, group: spectral, level: window, unit: power, formula: band_power(speed,8,12)}
+  - {id: v_power_above_12hz, group: spectral, level: window, unit: power, formula: band_power(speed,12,nyquist)}
+  - {id: v_rel_power_8_12hz, group: spectral, level: window, unit: ratio, formula: band_power(speed,8,12)/total_power(speed)}
+  - {id: v_dominant_freq, group: spectral, level: window, unit: hertz, formula: argmax_frequency(power(speed))}
+  - {id: v_spectral_centroid, group: spectral, level: window, unit: hertz, formula: sum(freq*power)/sum(power)}
+  - {id: v_spectral_entropy, group: spectral, level: window, unit: nats, formula: entropy(normalized_power)}
+  - {id: v_spectral_flatness, group: spectral, level: window, unit: ratio, formula: geometric_mean(power)/arithmetic_mean(power)}
+  - {id: v_tremor_available, group: spectral, level: window, unit: binary, formula: nyquist>=12 and resampled_points>=64 and frequency_resolution<=2}
+  - {id: ua_length, group: structural_context, level: session, unit: characters, formula: length(device_id)}
+  - {id: is_mobile_device, group: structural_context, level: session, unit: binary, formula: mobile marker in device_id}
+  - {id: is_headless, group: structural_context, level: session, unit: binary, formula: headless marker in device_id}
+  - {id: is_automation_client, group: structural_context, level: session, unit: binary, formula: automation marker in device_id}
+  - {id: browser_chromium, group: structural_context, level: session, unit: binary, formula: Chromium-family marker in device_id}
+  - {id: browser_firefox, group: structural_context, level: session, unit: binary, formula: Firefox marker in device_id}
+  - {id: browser_safari, group: structural_context, level: session, unit: binary, formula: Safari marker in device_id}
+  - {id: os_windows, group: structural_context, level: session, unit: binary, formula: Windows marker in device_id}
+  - {id: os_android, group: structural_context, level: session, unit: binary, formula: Android marker in device_id}
+  - {id: os_linux, group: structural_context, level: session, unit: binary, formula: Linux marker in device_id}
+  - {id: event_type_entropy, group: structural_context, level: window, unit: nats, formula: entropy(event_type)}
+  - {id: pointer_type_entropy, group: structural_context, level: window, unit: nats, formula: entropy(pointer_type)}
+  - {id: target_entropy, group: structural_context, level: window, unit: nats, formula: entropy(target_signature)}
+  - {id: known_target_ratio, group: structural_context, level: window, unit: ratio, formula: share(target_signature != unknown)}
+  - {id: sess_spike_ratio, group: session_timing, level: session, unit: ratio, formula: share(dt > 5*median(dt))}
+  - {id: sess_max_dt_ratio, group: session_timing, level: session, unit: ratio, formula: max(dt)/median(dt)}
+  - {id: sess_cv_dt, group: session_timing, level: session, unit: ratio, formula: std(dt)/mean(dt)}
+  - {id: sess_regular_ratio, group: session_timing, level: session, unit: ratio, formula: share(abs(dt-median(dt)) < 0.002)}
+  - {id: sess_len, group: session, level: session, unit: count, formula: session_points}
+  - {id: sess_std_v, group: session, level: session, unit: normalized_screen_per_second, formula: std(session_speed)}
+  - {id: sess_unique_dt, group: session_timing, level: session, unit: ratio, formula: unique(round(dt_ms))/n}

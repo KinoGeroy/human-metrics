@@ -1,0 +1,19 @@
+{
+  "name": "human-metrics",
+  "private": true,
+  "scripts": {
+    "collect:ui-bots": "node scripts/collect_ui_bot_sessions.js"
+  },
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend",
+    "packages/shared-types"
+  ],
+  "dependencies": {
+    "@prisma/client": "7.8.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.61.0",
+    "prisma": "7.8.0"
+  }
+}

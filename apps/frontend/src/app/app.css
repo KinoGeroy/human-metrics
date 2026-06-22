@@ -1,0 +1,158 @@
+:root {
+    font-family: Inter, Arial, sans-serif;
+    color: #171a1f;
+    background: #eef1f3;
+    font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; letter-spacing: 0; }
+
+.shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.setup, .complete {
+    width: min(460px, 100%);
+    background: #fff;
+    border: 1px solid #d6dce0;
+    border-radius: 8px;
+    padding: 32px;
+    display: grid;
+    gap: 22px;
+    box-shadow: 0 12px 36px rgba(28, 35, 40, 0.08);
+}
+
+h1 { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
+.eyebrow { margin: 0; color: #176b55; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.muted, .device { margin: 8px 0 0; color: #647078; line-height: 1.5; }
+.device { font-size: 12px; }
+
+label { display: grid; gap: 8px; font-size: 14px; font-weight: 650; }
+input[type="text"], label > input:not([type]) {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #b9c2c8;
+    border-radius: 6px;
+    padding: 0 12px;
+    background: #fff;
+}
+input:focus { outline: 3px solid rgba(23, 107, 85, 0.16); border-color: #176b55; }
+
+.consent { grid-template-columns: 20px 1fr; align-items: start; font-weight: 400; line-height: 1.45; }
+.consent input { width: 18px; height: 18px; accent-color: #176b55; }
+
+button {
+    border: 0;
+    cursor: pointer;
+}
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+.primary, .finish {
+    min-height: 46px;
+    background: #176b55;
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 700;
+    padding: 0 20px;
+}
+
+.workspace {
+    width: min(1100px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 24px 0;
+}
+.workspace header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 18px;
+}
+.counter { display: grid; text-align: right; }
+.counter strong { font-size: 24px; }
+.counter span { color: #647078; font-size: 12px; }
+
+.taskbar {
+    min-height: 58px;
+    display: grid;
+    grid-template-columns: 56px 1fr 44px;
+    align-items: center;
+    background: #20262b;
+    color: #fff;
+    padding: 0 8px 0 18px;
+}
+.taskbar p { margin: 0; font-size: 14px; }
+.taskbar span { color: #95d6c2; font-size: 12px; }
+.next { width: 40px; height: 40px; background: transparent; color: #fff; font-size: 24px; }
+
+.movement {
+    position: relative;
+    height: min(58vh, 560px);
+    min-height: 380px;
+    overflow: hidden;
+    background-color: #fff;
+    background-image:
+        linear-gradient(#e8ecef 1px, transparent 1px),
+        linear-gradient(90deg, #e8ecef 1px, transparent 1px);
+    background-size: 32px 32px;
+    border: 1px solid #ced5da;
+    border-top: 0;
+}
+.path {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #7a858c;
+    font-size: 13px;
+}
+.target {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 3px solid #c74634;
+    background: #fff;
+    color: #c74634;
+    font-weight: 800;
+}
+.target.hit { background: #176b55; border-color: #176b55; color: #fff; }
+.target-1 { left: 8%; top: 12%; }
+.target-2 { right: 10%; top: 18%; }
+.target-3 { left: 16%; bottom: 12%; }
+.target-4 { right: 14%; bottom: 10%; }
+.zigzag {
+    position: absolute;
+    left: 32%;
+    top: 28%;
+    width: 36%;
+    height: 44%;
+    border-top: 3px dashed #e0a72f;
+    border-bottom: 3px dashed #e0a72f;
+    transform: skewY(-18deg);
+    pointer-events: none;
+}
+
+.inputRow {
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 16px;
+    align-items: end;
+    background: #fff;
+    border: 1px solid #ced5da;
+    border-top: 0;
+    padding: 18px;
+}
+.finish { height: 44px; }
+
+@media (max-width: 640px) {
+    .workspace { width: min(100% - 20px, 1100px); padding-top: 14px; }
+    .workspace header { align-items: center; }
+    h1 { font-size: 22px; }
+    .movement { min-height: 420px; }
+    .inputRow { grid-template-columns: 1fr; }
+    .finish { width: 100%; }
+}

@@ -1,0 +1,47 @@
+random_seed: 42
+
+paths:
+  raw_events: packages/ml-engine/data/biometric_flat.csv
+  additional_human_events:
+    - packages/ml-engine/data/prospective_human_sessions.csv
+  real_bot_events: packages/ml-engine/data/real_bot_sessions.csv
+  output_dir: artifacts/datasets_expanded
+
+columns:
+  session_id: external_id
+  timestamp: t
+  x: x
+  y: y
+  label: label
+
+sessioning:
+  min_session_points: 80
+  max_session_points: 350
+  target_human_train_rows: 60000
+  target_synthetic_bot_train_rows: 60000
+
+split:
+  train_ratio: 0.70
+  validation_ratio: 0.15
+  test_ratio: 0.15
+
+generation:
+  human_augmentation_enabled: true
+  synthetic_bots_train_only: true
+  bot_types:
+    replay: 1.0
+    smooth: 1.0
+    normalized: 1.0
+    lowreaction: 1.0
+    macro: 1.0
+    lag: 1.0
+    teleport: 1.0
+    grid: 1.0
+    constspeed: 1.0
+    step: 1.0
+    mirror: 1.0
+    perfectcurve: 1.0
+
+validation:
+  fail_on_group_leakage: true
+  require_real_bots_for_final_test: true
